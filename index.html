@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090b14" />
+  <title>Śrīmad-Bhāgavatam Kathā — Official Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #090b14;
+      --card-bg: rgba(18, 21, 36, 0.86);
+      --input-bg: rgba(255, 255, 255, 0.045);
+      --border-subtle: rgba(226, 184, 97, 0.22);
+      --border-strong: rgba(226, 184, 97, 0.65);
+      --gold-light: #f6dc9c;
+      --gold-mid: #d9a441;
+      --gold-deep: #a9711c;
+      --text-main: #f8f5ee;
+      --text-muted: #a6adc4;
+      --wa-green: #25d366;
+      --err-red: #f87171;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(217, 164, 65, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 88%, rgba(194, 81, 10, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 0%, rgba(45, 58, 118, 0.35), transparent 60%);
+      color: var(--text-main);
+      font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 32px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .mandala-bg {
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 520px;
+      height: 520px;
+      opacity: 0.055;
+      pointer-events: none;
+      z-index: 0;
+      animation: slowSpin 90s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: translateX(-50%) rotate(0deg); }
+      to { transform: translateX(-50%) rotate(360deg); }
+    }
+
+    .shell { width: 100%; max-width: 448px; position: relative; z-index: 1; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(217, 164, 65, 0.1);
+      border: 1px solid rgba(217, 164, 65, 0.28);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      box-shadow: 0 0 8px var(--gold-mid);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--gold-mid), var(--gold-deep));
+      color: #0b0d14;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 26px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(246, 220, 156, 0.22);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
+
+    .hero {
+      padding: 28px 24px 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: linear-gradient(180deg, rgba(217, 164, 65, 0.08) 0%, transparent 100%);
+    }
+
+    .emblem {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(246, 220, 156, 0.16), rgba(217, 164, 65, 0.04));
+      border: 1px solid rgba(246, 220, 156, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+    }
+
+    .hero-chant {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: var(--gold-mid);
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-family: "Cinzel", "Noto Sans Devanagari", serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.28;
+      background: linear-gradient(135deg, #ffffff 10%, var(--gold-light) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 7px;
+    }
+
+    .hero p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.48;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .content { padding: 22px 22px 24px; }
+    .field { margin-bottom: 16px; }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #dcd6c8;
+      margin-bottom: 7px;
+      letter-spacing: 0.2px;
+    }
+
+    .input-wrap { position: relative; display: flex; align-items: center; }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--gold-mid);
+      opacity: 0.85;
+      pointer-events: none;
+      display: flex;
+    }
+
+    .country-prefix {
+      position: absolute;
+      left: 41px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold-light);
+      padding-right: 9px;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+
+    input[type="text"], input[type="tel"] {
+      width: 100%;
+      padding: 13.5px 14px 13.5px 42px;
+      background: var(--input-bg);
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      border-radius: 13px;
+      color: var(--text-main);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.22s ease;
+    }
+
+    input#phone { padding-left: 84px; padding-right: 40px; letter-spacing: 0.6px; }
+    input::placeholder { color: #6d748c; }
+
+    input:focus {
+      background: rgba(255, 255, 255, 0.075);
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 3px rgba(217, 164, 65, 0.13);
+    }
+
+    input.invalid {
+      border-color: var(--err-red);
+      box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.16);
+    }
+
+    .valid-check {
+      position: absolute;
+      right: 13px;
+      color: var(--wa-green);
+      opacity: 0;
+      transform: scale(0.7);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .valid-check.show { opacity: 1; transform: scale(1); }
+
+    .interest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+    .interest-chip {
+      background: var(--input-bg);
+      border: 1.5px solid rgba(255, 255, 255, 0.09);
+      border-radius: 13px;
+      padding: 11px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .interest-chip:hover { border-color: rgba(226, 184, 97, 0.35); }
+
+    .interest-chip.selected {
+      background: linear-gradient(135deg, rgba(217, 164, 65, 0.18), rgba(169, 113, 28, 0.1));
+      border-color: var(--gold-mid);
+      box-shadow: 0 4px 16px rgba(217, 164, 65, 0.14);
+    }
+
+    .chip-title { display: block; font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 2px; }
+    .chip-sub { display: block; font-size: 11px; color: var(--text-muted); }
+    .interest-chip.selected .chip-sub { color: var(--gold-light); }
+
+    .error-msg {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+      font-size: 12.5px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: none;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:active { transform: scale(0.985); }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(22, 163, 74, 0.34);
+      margin-top: 6px;
+    }
+
+    .btn-wa::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+      transform: skewX(-22deg);
+      animation: shimmer 3.8s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -75%; }
+      35%, 100% { left: 135%; }
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 11px;
+      margin-top: 8px;
+    }
+
+    .btn-ghost:hover { color: var(--gold-light); }
+
+    .trust-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #7c849d;
+      margin-top: 13px;
+      text-align: center;
+    }
+
+    .hidden { display: none !important; }
+    .honeypot { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; pointer-events: none; }
+
+    .success-view { text-align: center; padding: 12px 4px 4px; animation: fadeUp 0.35s ease forwards; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .check-orb {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: rgba(37, 211, 102, 0.14);
+      border: 1.5px solid rgba(37, 211, 102, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--wa-green);
+      box-shadow: 0 0 24px rgba(37, 211, 102, 0.22);
+    }
+
+    .success-view h2 {
+      font-family: "Cinzel", "Noto Sans Devanagari", serif;
+      font-size: 21px;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .success-view p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-mid), var(--wa-green));
+      transition: width 0.8s linear;
+    }
+
+    .footer-sign {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 11.5px;
+      color: #636a82;
+    }
+
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <svg class="mandala-bg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="92" stroke="#f6dc9c" stroke-width="0.6" stroke-dasharray="3 4"/>
+    <circle cx="100" cy="100" r="72" stroke="#f6dc9c" stroke-width="0.6"/>
+    <circle cx="100" cy="100" r="46" stroke="#f6dc9c" stroke-width="0.6" stroke-dasharray="2 3"/>
+    <path d="M100 8 L112 72 L176 46 L128 88 L192 100 L128 112 L176 154 L112 128 L100 192 L88 128 L24 154 L72 112 L8 100 L72 88 L24 46 L88 72 Z" stroke="#f6dc9c" stroke-width="0.6"/>
+  </svg>
+
+  <main class="shell">
+    <div class="topbar">
+      <div class="live-pill">
+        <span class="pulse-dot"></span>
+        <span data-i18n="badge">Official Kathā Connect</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" id="langEn">EN</button>
+        <button type="button" class="lang-btn" id="langHi">हिन्दी</button>
+      </div>
+    </div>
+
+    <section class="card">
+      <header class="hero">
+        <div class="emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3c-2.5 3.5-4 6.5-4 9a4 4 0 0 0 8 0c0-2.5-1.5-5.5-4-9z"/>
+            <path d="M12 16c-3.8-1-6.5-3.5-8-6.5 0 4.5 3.2 8.5 8 9.5 4.8-1 8-5 8-9.5-1.5 3-4.2 5.5-8 6.5z"/>
+          </svg>
+        </div>
+        <div class="hero-chant" data-i18n="chant">Hare Krishna</div>
+        <h1 data-i18n="title">Śrīmad-Bhāgavatam Kathā</h1>
+        <p data-i18n="subtitle">Join our official devotee community for Kathā highlights, local satsang, and personal guidance.</p>
+      </header>
+
+      <div class="content">
+        <form id="kathaForm" onsubmit="return false;" novalidate>
+          <!-- Hidden anti-bot honeypot -->
+          <input type="text" id="botCheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <div class="field">
+            <label class="field-label" for="name" data-i18n="labelName">Full Name</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <input type="text" id="name" maxlength="60" placeholder="Enter your full name" data-i18n-placeholder="phName" required autocomplete="name" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="phone" data-i18n="labelPhone">WhatsApp Number</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span class="country-prefix">+91</span>
+              <input type="tel" id="phone" inputmode="numeric" maxlength="13" placeholder="10-digit mobile number" data-i18n-placeholder="phPhone" required autocomplete="tel" />
+              <span class="valid-check" id="phoneCheck">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="locality" data-i18n="labelLocality">Locality / Sector</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <input type="text" id="locality" maxlength="80" placeholder="e.g., Indirapuram, Sector 14" data-i18n-placeholder="phLocality" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-i18n="labelInterest">Stay Connected For</span>
+            <div class="interest-grid">
+              <button type="button" class="interest-chip selected" data-value="Weekly Bhakti-vriksha Satsang">
+                <span class="chip-title" data-i18n="int1">Bhakti-vṛkṣa</span>
+                <span class="chip-sub" data-i18n="int1Sub">Weekly local satsang</span>
+              </button>
+              <button type="button" class="interest-chip" data-value="Bhagavad-gita Study Circle">
+                <span class="chip-title" data-i18n="int2">Gītā Study</span>
+                <span class="chip-sub" data-i18n="int2Sub">Guided sessions</span>
+              </button>
+              <button type="button" class="interest-chip" data-value="Kirtan & Temple Seva">
+                <span class="chip-title" data-i18n="int3">Kīrtan & Sevā</span>
+                <span class="chip-sub" data-i18n="int3Sub">Volunteer & festivals</span>
+              </button>
+              <button type="button" class="interest-chip" data-value="Katha & Festival Updates">
+                <span class="chip-title" data-i18n="int4">Kathā Updates</span>
+                <span class="chip-sub" data-i18n="int4Sub">Timings & highlights</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="errorBox" class="error-msg hidden"></div>
+
+          <button type="submit" id="submitBtn" class="btn btn-wa">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+            <span data-i18n="submitBtn">Connect on WhatsApp</span>
+          </button>
+
+          <p class="trust-note">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-i18n="privacy">Private & spam-free • Direct temple devotee support</span>
+          </p>
+        </form>
+
+        <div id="successView" class="success-view hidden">
+          <div class="check-orb">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h2 id="greetingTitle">Hare Krishna!</h2>
+          <p data-i18n="openingWa">Your details are saved. Opening WhatsApp with your personalized message — just hit Send to get our official group link instantly.</p>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+          <a id="waDirectBtn" href="#" class="btn btn-wa">
+            <span data-i18n="openWaBtn">Open WhatsApp Now</span>
+          </a>
+          <a id="groupBackupBtn" href="https://chat.whatsapp.com/K7MpsH1nPXJ7w7I2ahrcoG" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="groupDirect">
+            Join Official WhatsApp Group Directly →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-sign" data-i18n="footer">Inspired by His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda</div>
+  </main>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwWss_xi6_pJv14aLqcWNZRnrkTF_FcPU1JKwLMmDYyTiSuMx6Tcrq8ZEdt6sZcOsbi/exec";
+    const TEMPLE_WHATSAPP_NUMBER = "919560411719";
+    const WHATSAPP_GROUP_LINK = "https://chat.whatsapp.com/K7MpsH1nPXJ7w7I2ahrcoG";
+
+    const i18n = {
+      en: {
+        badge: "Official Kathā Connect",
+        chant: "Hare Krishna",
+        title: "Śrīmad-Bhāgavatam Kathā",
+        subtitle: "Join our official devotee community for Kathā highlights, local satsang, and personal guidance.",
+        labelName: "Full Name", phName: "Enter your full name",
+        labelPhone: "WhatsApp Number", phPhone: "10-digit mobile number",
+        labelLocality: "Locality / Sector", phLocality: "e.g., Indirapuram, Sector 14",
+        labelInterest: "Stay Connected For",
+        int1: "Bhakti-vṛkṣa", int1Sub: "Weekly local satsang",
+        int2: "Gītā Study", int2Sub: "Guided sessions",
+        int3: "Kīrtan & Sevā", int3Sub: "Volunteer & festivals",
+        int4: "Kathā Updates", int4Sub: "Timings & highlights",
+        submitBtn: "Connect on WhatsApp",
+        privacy: "Private & spam-free • Direct temple devotee support",
+        openingWa: "Your details are saved. Opening WhatsApp with your personalized message — just hit Send to get our official group link instantly.",
+        openWaBtn: "Open WhatsApp Now",
+        groupDirect: "Join Official WhatsApp Group Directly →",
+        footer: "Inspired by His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda",
+        errName: "Please enter your real full name (letters only).",
+        errPhone: "Please enter a valid 10-digit Indian WhatsApp number (starting with 6–9).",
+        errLocality: "Please enter a valid locality or sector name."
+      },
+      hi: {
+        badge: "आधिकारिक कथा संपर्क",
+        chant: "हरे कृष्ण",
+        title: "श्रीमद्भागवत कथा",
+        subtitle: "कथा अपडेट, स्थानीय सत्संग और भक्तों से जुड़ने के लिए अपना विवरण भरें।",
+        labelName: "पूरा नाम", phName: "अपना पूरा नाम लिखें",
+        labelPhone: "व्हाट्सएप नंबर", phPhone: "10 अंकों का मोबाइल नंबर",
+        labelLocality: "क्षेत्र / सेक्टर", phLocality: "जैसे: इंदिरापुरम, सेक्टर 14",
+        labelInterest: "आप किस रूप में जुड़ना चाहेंगे?",
+        int1: "भक्ति-वृक्ष", int1Sub: "साप्ताहिक स्थानीय सत्संग",
+        int2: "गीता अध्ययन", int2Sub: "नियमित गीता कक्षा",
+        int3: "कीर्तन एवं सेवा", int3Sub: "मंदिर व उत्सव सेवा",
+        int4: "कथा अपडेट", int4Sub: "समय व प्रमुख झलकियाँ",
+        submitBtn: "व्हाट्सएप पर जुड़ें",
+        privacy: "पूरी तरह सुरक्षित • मंदिर के भक्तों से सीधा संपर्क",
+        openingWa: "आपका विवरण सेव हो गया है। आपके संदेश के साथ व्हाट्सएप खुल रहा है — ग्रुप लिंक पाने के लिए बस Send दबाएं।",
+        openWaBtn: "व्हाट्सएप खोलें",
+        groupDirect: "सीधे आधिकारिक व्हाट्सएप ग्रुप से जुड़ें →",
+        footer: "कृष्णकृपामूर्ति श्रील ए. सी. भक्तिवेदांत स्वामी प्रभुपाद की प्रेरणा से",
+        errName: "कृपया अपना सही पूरा नाम लिखें (केवल अक्षर)।",
+        errPhone: "कृपया सही 10 अंकों का भारतीय व्हाट्सएप नंबर लिखें (6–9 से शुरू)।",
+        errLocality: "कृपया सही क्षेत्र या सेक्टर का नाम लिखें।"
+      }
+    };
+
+    let currentLang = "en";
+    let selectedInterest = "Weekly Bhakti-vriksha Satsang";
+    let isSubmitting = false;
+
+    const nameInput = document.getElementById("name");
+    const phoneInput = document.getElementById("phone");
+    const localityInput = document.getElementById("locality");
+    const phoneCheck = document.getElementById("phoneCheck");
+    const errorBox = document.getElementById("errorBox");
+    const form = document.getElementById("kathaForm");
+    const submitBtn = document.getElementById("submitBtn");
+
+    function isJunkText(str) {
+      return /(.)\1{3,}/i.test(str) || /asdf|qwer|zxcv|hjkl|abcd|12345/i.test(str);
+    }
+
+    function isValidIndianPhone(p) {
+      if (!/^[6-9]\d{9}$/.test(p)) return false;
+      if (/(\d)\1{6,}/.test(p)) return false;
+      const fakeList = ["9876543210", "6789012345", "9999988888", "9898989898", "9090909090"];
+      return fakeList.indexOf(p) === -1;
+    }
+
+    function isValidName(n) {
+      if (n.length < 2 || n.length > 60) return false;
+      if (!/^[a-zA-Z\u0900-\u097F\s.']+$/.test(n)) return false;
+      const letterCount = (n.match(/[a-zA-Z\u0900-\u097F]/g) || []).length;
+      if (letterCount < 2) return false;
+      if (isJunkText(n)) return false;
+      return true;
+    }
+
+    function isValidLocality(loc) {
+      if (loc.length < 3 || loc.length > 80) return false;
+      if (!/^[a-zA-Z0-9\u0900-\u097F\s,.\-\/()]+$/.test(loc)) return false;
+      const letterCount = (loc.match(/[a-zA-Z\u0900-\u097F]/g) || []).length;
+      if (letterCount < 2) return false;
+      if (isJunkText(loc)) return false;
+      return true;
+    }
+
+    function clearErrors() {
+      errorBox.classList.add("hidden");
+      nameInput.classList.remove("invalid");
+      phoneInput.classList.remove("invalid");
+      localityInput.classList.remove("invalid");
+    }
+
+    function showError(msg, inputEl) {
+      errorBox.textContent = msg;
+      errorBox.classList.remove("hidden");
+      if (inputEl) {
+        inputEl.classList.add("invalid");
+        inputEl.focus();
+      }
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById("langEn").classList.toggle("active", lang === "en");
+      document.getElementById("langHi").classList.toggle("active", lang === "hi");
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (i18n[lang][key]) el.placeholder = i18n[lang][key];
+      });
+      clearErrors();
+    }
+
+    document.getElementById("langEn").addEventListener("click", function () { setLang("en"); });
+    document.getElementById("langHi").addEventListener("click", function () { setLang("hi"); });
+
+    nameInput.addEventListener("input", clearErrors);
+    localityInput.addEventListener("input", clearErrors);
+
+    phoneInput.addEventListener("input", function () {
+      let digits = phoneInput.value.replace(/\D/g, "");
+      if (digits.length > 10 && (digits.startsWith("91") || digits.startsWith("0"))) {
+        digits = digits.slice(-10);
+      }
+      phoneInput.value = digits.slice(0, 10);
+      phoneCheck.classList.toggle("show", isValidIndianPhone(phoneInput.value));
+      clearErrors();
+    });
+
+    document.querySelectorAll(".interest-chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        document.querySelectorAll(".interest-chip").forEach(function (c) {
+          c.classList.remove("selected");
+        });
+        chip.classList.add("selected");
+        selectedInterest = chip.getAttribute("data-value");
+      });
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (isSubmitting) return;
+      clearErrors();
+
+      // Silently stop automated bots
+      if (document.getElementById("botCheck").value.trim() !== "") return;
+
+      const name = nameInput.value.replace(/\s+/g, " ").trim();
+      const phone = phoneInput.value.replace(/\D/g, "").slice(-10);
+      const locality = localityInput.value.replace(/\s+/g, " ").trim();
+
+      if (!isValidName(name)) {
+        showError(i18n[currentLang].errName, nameInput);
+        return;
+      }
+      if (!isValidIndianPhone(phone)) {
+        showError(i18n[currentLang].errPhone, phoneInput);
+        return;
+      }
+      if (!isValidLocality(locality)) {
+        showError(i18n[currentLang].errLocality, localityInput);
+        return;
+      }
+
+      isSubmitting = true;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner"></span> <span>Connecting...</span>';
+
+      try {
+        fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            name: name,
+            phone: phone,
+            locality: locality,
+            interest: selectedInterest,
+            botCheck: ""
+          })
+        }).catch(function () {});
+      } catch (err) {}
+
+      const waMessage =
+        "Hare Krishna! My name is " + name +
+        " from " + locality +
+        ". I just connected at Srimad-Bhagavatam Katha and would like to stay connected for " +
+        selectedInterest + ".";
+
+      const waUrl = "https://wa.me/" + TEMPLE_WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waMessage);
+
+      document.getElementById("greetingTitle").textContent = "Hare Krishna, " + name + " ji!";
+      document.getElementById("waDirectBtn").href = waUrl;
+      document.getElementById("groupBackupBtn").href = WHATSAPP_GROUP_LINK;
+
+      form.classList.add("hidden");
+      document.getElementById("successView").classList.remove("hidden");
+
+      requestAnimationFrame(function () {
+        document.getElementById("progressFill").style.width = "100%";
+      });
+
+      setTimeout(function () {
+        window.location.href = waUrl;
+      }, 850);
+    });
+  </script>
+</body>
+</html>
